@@ -50,7 +50,7 @@ main{padding:0 28px 32px;min-width:0}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .live.on{color:var(--fai)} .live.on i{background:var(--fai);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
-.btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--sh);transition:background .15s,border-color .15s}
+.btn{display:inline-flex;white-space:nowrap;align-items:center;gap:7px;border-radius:10px;padding:8px 13px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--sh);transition:background .15s,border-color .15s}
 .btn:hover{border-color:#CFCEC8}
 .btn svg{width:15px;height:15px;stroke:currentColor}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -199,6 +199,7 @@ tr.new td{animation:rowin 1.6s ease}
     <div><h1 id="hello">Bonjour</h1><p>Chaque demande de locataire est lue, classée et transmise au bon gérant dès son arrivée.</p></div>
     <div style="display:flex;gap:8px;align-items:center">
       <span class="status" id="status"></span>
+      <button class="btn" id="btnExport" title="Télécharger les demandes triées (CSV pour Excel)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Exporter</button>
       <button class="btn" id="btnReset" title="Vider la démo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Réinitialiser</button>
       <button class="btn" id="btnOffline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 5 12 7-12 7z"/></svg><span>Mode hors-ligne</span></button>
       <button class="btn dark" id="btnSim"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span>Simuler une demande</span></button>
@@ -409,6 +410,12 @@ $('#btnSim').onclick = async () => {
   catch(e){ $('#status').textContent = 'Simulation impossible'; }
   setTimeout(()=>{ b.disabled = false; b.querySelector('span').textContent = 'Simuler une demande'; }, 1500);
   setTimeout(()=>{ $('#status').textContent = ''; }, 8000);
+};
+$('#btnExport').onclick = () => {
+  if (offline){ $('#status').textContent = 'L\'export lit les demandes dans n8n : repassez en direct.'; setTimeout(()=>{ $('#status').textContent = ''; }, 6000); return; }
+  const a = document.createElement('a'); a.href = BASE + 'demo-regie-export'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  $('#status').textContent = 'Fichier CSV téléchargé'; setTimeout(()=>{ $('#status').textContent = ''; }, 6000);
 };
 $('#btnReset').onclick = async () => {
   if (!offline){ try { await fetch(BASE + 'demo-regie-reset'); } catch(e){} }
