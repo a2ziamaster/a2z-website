@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
-<link rel="preload" as="image" href="media/v2/hero-facade-800.webp" imagesrcset="media/v2/hero-facade-800.webp 800w, media/v2/hero-facade-1200.webp 1200w" imagesizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/v2/hero-tour-800.webp" imagesrcset="media/v2/hero-tour-800.webp 800w, media/v2/hero-tour-1200.webp 1200w" imagesizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high">
 <link rel="stylesheet" href="sc/scrollcraft.css">
 <style>
   :root {
@@ -120,7 +120,7 @@
   .plate__glow { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: var(--glow, .55);
     background: linear-gradient(115deg, rgba(255, 196, 120, 0) 20%, rgba(255, 200, 130, .95) 46%, rgba(255, 196, 120, 0) 72%) no-repeat;
     background-size: 260% 100%; background-position: var(--glow-x, 100%) 0;
-    -webkit-mask: var(--fac-mask) center / cover no-repeat; mask: var(--fac-mask) center / cover no-repeat; }
+    -webkit-mask: var(--fac-mask) 0 0 / 100% 100% no-repeat; mask: var(--fac-mask) 0 0 / 100% 100% no-repeat; }
   .plate.is-intro .plate__sky .plate__layer, .plate.is-intro .plate__front .plate__layer, .plate.is-intro .plate__glow { transition: transform 2400ms var(--sc-ease-out), background-position 3200ms var(--sc-ease-out); }
   .plate__sun { position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 60% at 85% -5%, rgba(255, 214, 170, .22), transparent 60%), linear-gradient(to top, rgba(18,18,18,.35), transparent 26%); }
   .feed { position: absolute; z-index: 5; left: -12%; bottom: 12%; width: min(78%, 21rem); list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); }
@@ -151,6 +151,12 @@
   }
   .plate__layer { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
   .plate__far { top: -6%; height: 112%; }
+  /* L'immeuble sort du cadre : le cadre coupe l'image à 42 % de sa hauteur, le toit dépasse au-dessus. */
+  .plate { container-type: inline-size; }
+  .title { overflow-x: clip; }
+  .plate__frame { overflow: visible; aspect-ratio: 1 / 1; width: min(100%, 62svh); max-height: none; margin-top: calc(min(100cqw, 62svh) * 0.18); }
+  .plate__layer.plate__far { top: auto; bottom: 0; left: -14.5%; width: 129%; height: auto; aspect-ratio: 3 / 4; }
+  .plate__front { overflow: visible; border-radius: 0; clip-path: inset(-45% 0 0 0 round 0 0 var(--sc-r-lg) var(--sc-r-lg)); }
 
 
   /* ------------------------------------------------- ch1 scrub (leak) --- */
@@ -361,7 +367,7 @@
     .title__grid { grid-template-columns: 1fr; gap: var(--sc-7); }
     .title h1 { font-size: clamp(2.3rem, 1.6rem + 3.4vw, 3rem); max-width: 14ch; }
     .title__sub { font-size: var(--sc-t-base); margin-bottom: var(--sc-6); }
-    .plate__frame { aspect-ratio: 4 / 4.6; max-height: none; }
+    .plate__frame { width: 100%; }
     .feed { left: 4%; right: 4%; width: auto; bottom: 6%; }
     .trust { gap: var(--sc-2) var(--sc-4); margin-top: var(--sc-5); padding-top: var(--sc-4); font-size: 12.5px; }
     .title__actions { gap: var(--sc-4) var(--sc-5); }
@@ -438,11 +444,11 @@
       <figure class="plate">
         <div class="plate__frame">
           <div class="plate__sky" aria-hidden="true">
-            <div class="plate__layer plate__far"><img src="media/v2/hero-ciel.webp" width="600" height="800" alt=""></div>
+            <div class="plate__layer plate__far"><img src="media/v2/hero-tour-ciel.webp" width="600" height="800" alt=""></div>
           </div>
           <div class="plate__front">
             <div class="plate__layer plate__far">
-              <img src="media/v2/hero-facade-800.webp" srcset="media/v2/hero-facade-800.webp 800w, media/v2/hero-facade-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high" width="1200" height="1600" alt="Façade d'un immeuble d'habitation lausannois bien entretenu, au soleil du matin.">
+              <img src="media/v2/hero-tour-800.webp" srcset="media/v2/hero-tour-800.webp 800w, media/v2/hero-tour-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high" width="1200" height="1600" alt="Façade d'un immeuble d'habitation lausannois bien entretenu, au soleil du matin.">
               <div class="plate__glow" aria-hidden="true"></div>
             </div>
           </div>
@@ -754,15 +760,15 @@ ScrollCraft.mount(document.body);
       var r = hero.getBoundingClientRect();
       var p = clamp(-r.top / Math.max(r.height * (small.matches ? 0.75 : 0.9), 1));
       var st = plate.style;
-      st.setProperty('--sky-y', (p * 14).toFixed(2) + '%');
+      st.setProperty('--sky-y', (p * 8).toFixed(2) + '%');
       st.setProperty('--fac-y', '0%');
-      st.setProperty('--fac-s', (1 + p * 0.14).toFixed(4));
+      st.setProperty('--fac-s', (1 + p * 0.10).toFixed(4));
       st.setProperty('--glow-x', (40 - p * 40).toFixed(1) + '%');
       st.setProperty('--glow', (0.55 + p * 0.35).toFixed(3));
     };
     /* Ouverture : léger recul, la lumière balaie la façade. */
     plate.style.setProperty('--sky-s', '1.08');
-    plate.style.setProperty('--fac-y', '3%');
+    plate.style.setProperty('--fac-y', '8%');
     plate.style.setProperty('--fac-s', '1.05');
     plate.style.setProperty('--glow-x', '100%');
     requestAnimationFrame(function () { requestAnimationFrame(function () {
