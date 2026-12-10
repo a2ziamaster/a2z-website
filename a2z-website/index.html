@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
-<link rel="preload" as="image" href="media/v2/hero-soleil-800.webp" imagesrcset="media/v2/hero-soleil-800.webp 800w, media/v2/hero-soleil.webp 1200w" imagesizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/v2/hero-facade-800.webp" imagesrcset="media/v2/hero-facade-800.webp 800w, media/v2/hero-facade-1200.webp 1200w" imagesizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high">
 <link rel="stylesheet" href="sc/scrollcraft.css">
 <style>
   :root {
@@ -111,10 +111,18 @@
   .trust svg { width: 15px; height: 15px; fill: none; stroke: var(--a2z-lav); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   .plate { margin: 0; position: relative; }
-  .plate__far > img, .plate__far > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .plate__far > video { opacity: 0; transition: opacity 900ms var(--sc-ease-out); }
-  .plate__far.is-live > video { opacity: 1; }
-  .plate__sun { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(120% 60% at 85% -5%, rgba(255, 214, 170, .22), transparent 60%), linear-gradient(to top, rgba(18,18,18,.35), transparent 26%); }
+  /* Hero en calques : ciel (lent) < façade (rapide, sort du cadre par le haut) < notifications */
+  .plate__sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; }
+  .plate__layer > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plate__sky .plate__layer { will-change: transform; transform: translate3d(0, var(--sky-y, 0%), 0) scale(var(--sky-s, 1)); transform-origin: 50% 0; }
+  .plate__front { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: inherit; }
+  .plate__front .plate__layer { will-change: transform; transform: translate3d(0, var(--fac-y, 0%), 0) scale(var(--fac-s, 1)); transform-origin: 50% 100%; filter: drop-shadow(0 -6px 14px rgba(10, 8, 20, .28)); }
+  .plate__glow { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: var(--glow, .55);
+    background: linear-gradient(115deg, rgba(255, 196, 120, 0) 20%, rgba(255, 200, 130, .95) 46%, rgba(255, 196, 120, 0) 72%) no-repeat;
+    background-size: 260% 100%; background-position: var(--glow-x, 100%) 0;
+    -webkit-mask: var(--fac-mask) center / cover no-repeat; mask: var(--fac-mask) center / cover no-repeat; }
+  .plate.is-intro .plate__sky .plate__layer, .plate.is-intro .plate__front .plate__layer, .plate.is-intro .plate__glow { transition: transform 2400ms var(--sc-ease-out), background-position 3200ms var(--sc-ease-out); }
+  .plate__sun { position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 60% at 85% -5%, rgba(255, 214, 170, .22), transparent 60%), linear-gradient(to top, rgba(18,18,18,.35), transparent 26%); }
   .feed { position: absolute; z-index: 5; left: -12%; bottom: 12%; width: min(78%, 21rem); list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); }
   .note {
     display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: var(--sc-3); align-items: center;
@@ -142,8 +150,8 @@
     isolation: isolate;
   }
   .plate__layer { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
-  .plate__far  { top: -6%; height: 112%; }
-  .plate__far { z-index: 1; }
+  .plate__far { top: -6%; height: 112%; }
+
 
   /* ------------------------------------------------- ch1 scrub (leak) --- */
   .leak .sc-stage { background: var(--sc-canvas); }
@@ -429,9 +437,14 @@
       </div>
       <figure class="plate">
         <div class="plate__frame">
-          <div class="plate__layer plate__far" data-sc-parallax="0.9">
-            <img src="media/v2/hero-soleil-800.webp" srcset="media/v2/hero-soleil-800.webp 800w, media/v2/hero-soleil.webp 1200w" sizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high" width="1200" height="1600" alt="Façade d'un immeuble d'habitation lausannois bien entretenu, au soleil du matin.">
-            <video id="heroVid" muted playsinline preload="none" aria-hidden="true" data-src="media/v2/hero-soleil.mp4" data-src-mobile="media/v2/hero-soleil-m.mp4"></video>
+          <div class="plate__sky" aria-hidden="true">
+            <div class="plate__layer plate__far"><img src="media/v2/hero-ciel.webp" width="600" height="800" alt=""></div>
+          </div>
+          <div class="plate__front">
+            <div class="plate__layer plate__far">
+              <img src="media/v2/hero-facade-800.webp" srcset="media/v2/hero-facade-800.webp 800w, media/v2/hero-facade-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 40vw" fetchpriority="high" width="1200" height="1600" alt="Façade d'un immeuble d'habitation lausannois bien entretenu, au soleil du matin.">
+              <div class="plate__glow" aria-hidden="true"></div>
+            </div>
           </div>
           <div class="plate__sun" aria-hidden="true"></div>
         </div>
@@ -728,15 +741,42 @@ ScrollCraft.mount(document.body);
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
 
   /* ---------- Titre : la façade s'éclaire, une demande se traite ------- */
-  var far = document.querySelector('.plate__far'), hv = document.getElementById('heroVid');
-  if (hv && !reduce && !(navigator.connection && navigator.connection.saveData)) {
-    addEventListener('load', function () {
-      setTimeout(function () {
-        hv.src = matchMedia('(max-width: 860px)').matches ? hv.dataset.srcMobile : hv.dataset.src;
-        hv.addEventListener('playing', function () { far.classList.add('is-live'); }, { once: true });
-        hv.play().catch(function () {});
-      }, 400);
-    });
+  /* Calques : le ciel descend, la façade monte et sort du cadre par le haut. */
+  var plate = document.querySelector('.plate'), hero = document.querySelector('.title');
+  var facImg = plate && plate.querySelector('.plate__front img');
+  if (plate && facImg) {
+    var setMask = function () { plate.style.setProperty('--fac-mask', 'url("' + (facImg.currentSrc || facImg.src) + '")'); };
+    if (facImg.complete) setMask(); else facImg.addEventListener('load', setMask, { once: true });
+  }
+  if (plate && hero && !reduce) {
+    var small = matchMedia('(max-width: 860px)');
+    var paint = function () {
+      var r = hero.getBoundingClientRect();
+      var p = clamp(-r.top / Math.max(r.height * (small.matches ? 0.75 : 0.9), 1));
+      var st = plate.style;
+      st.setProperty('--sky-y', (p * 14).toFixed(2) + '%');
+      st.setProperty('--fac-y', '0%');
+      st.setProperty('--fac-s', (1 + p * 0.14).toFixed(4));
+      st.setProperty('--glow-x', (40 - p * 40).toFixed(1) + '%');
+      st.setProperty('--glow', (0.55 + p * 0.35).toFixed(3));
+    };
+    /* Ouverture : léger recul, la lumière balaie la façade. */
+    plate.style.setProperty('--sky-s', '1.08');
+    plate.style.setProperty('--fac-y', '3%');
+    plate.style.setProperty('--fac-s', '1.05');
+    plate.style.setProperty('--glow-x', '100%');
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      plate.classList.add('is-intro');
+      plate.style.setProperty('--sky-s', '1');
+      paint();
+      setTimeout(function () { plate.classList.remove('is-intro'); paint(); }, 3300);
+    }); });
+    var ticking = false;
+    addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (!plate.classList.contains('is-intro')) paint(); });
+    }, { passive: true });
+    addEventListener('resize', paint);
   }
   var notes = Array.prototype.slice.call(document.querySelectorAll('.feed .note'));
   if (reduce) { notes.forEach(function (n) { n.classList.add('is-in'); }); }
