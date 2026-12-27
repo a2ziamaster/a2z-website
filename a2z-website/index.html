@@ -405,7 +405,62 @@
   @media (prefers-reduced-motion: reduce) {
     .tag, .mail__route, .steps li, .steps li::before { transition: none; }
   }
+
+  /* ---- avis, diagnostic, integration courte, reponse type (27.12.2026) ---- */
+@media (min-width: 861px) {
+  .folio { background: color-mix(in oklab, var(--sc-canvas) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .sort__head h2 { font-size: clamp(1.8rem, 2.75vw, 2.75rem); }
+}
+.silence { min-height: 46svh; }
+.preuve { margin-top: var(--sc-9); }
+.preuve blockquote { margin: 0; font: 500 var(--sc-t-xl)/1.3 var(--sc-font-display); letter-spacing: var(--sc-track-snug); text-wrap: pretty; }
+.preuve cite { display: block; margin-top: var(--sc-4); font: 400 var(--sc-t-sm)/1.4 var(--sc-font-text); letter-spacing: 0; color: var(--sc-ink-soft); }
+.preuve__s { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin: var(--sc-6) 0 0; }
+.preuve__n strong { display: block; font: 600 var(--sc-t-2xl)/1 var(--sc-font-display); letter-spacing: var(--sc-track-tight); }
+.preuve__n span { display: block; margin-top: var(--sc-3); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+.preuve__t { font: 600 var(--sc-t-xl)/1.15 var(--sc-font-display); letter-spacing: var(--sc-track-snug); margin: 0 0 var(--sc-7); max-width: 24ch; }
+.preuve--a .preuve__n { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sc-6); margin-bottom: var(--sc-8); }
+.preuve--a .preuve__n div { border-top: 2px solid var(--sc-ink); padding-top: var(--sc-5); }
+.preuve--a blockquote { max-width: 34ch; }
+.preuve__l { margin: 0 0 var(--sc-5); font-weight: 600; font-size: var(--sc-t-sm); }
+.reply { background: #EFEDE8; color: #1B1A1D; border-radius: var(--sc-r-md); padding: var(--sc-6); }
+.reply p { margin: 0 0 var(--sc-4); }
+.reply__meta, .reply__to { font-size: var(--sc-t-sm); color: #56525C; }
+.reply .reply__meta { margin-bottom: var(--sc-1); }
+.reply .reply__to { padding-bottom: var(--sc-4); border-bottom: 1px solid #CFCBC4; }
+.reply figcaption { color: #56525C; border-top: 1px solid #CFCBC4; padding-top: var(--sc-4); margin: 0; }
+.levels--court { padding-block: var(--sc-9); }
+.cadre { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-md); }
+.levels--court .rail__lead { grid-column: 1 / -1; width: auto; padding: var(--sc-6) var(--sc-6) var(--sc-7); border-bottom: 1px solid var(--sc-hairline-strong); }
+.levels--court .rail__lead h2 { margin-bottom: var(--sc-4); }
+.levels--court .level { width: auto; background: none; box-shadow: none; border-radius: 0; opacity: 1; }
+.levels--court .level + .level { border-left: 1px solid var(--sc-hairline-strong); }
+.levels--court .level h3 { font-size: var(--sc-t-xl); }
+.diag { padding-block: var(--sc-9); background: #161519; }
+.diag h2 { margin: 0 0 var(--sc-5); }
+.diag__cta { margin: var(--sc-6) 0 0; }
+.diag__trois { list-style: none; margin: var(--sc-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--sc-6); }
+.diag__trois li { border-top: 1px solid var(--sc-hairline-strong); padding-top: var(--sc-5); display: flex; flex-direction: column; }
+.diag__trois li:nth-child(2) { border-top: 2px solid var(--a2z-vio); }
+.diag__trois h3 { font: 600 var(--sc-t-lg)/1.25 var(--sc-font-display); margin: 0 0 var(--sc-3); }
+.diag__trois p { margin: 0 0 var(--sc-5); color: var(--sc-ink-soft); }
+.diag__trois .diag__eng { margin: auto 0 0; background: var(--a2z-card); border-radius: var(--sc-r-sm); padding: var(--sc-4); color: var(--sc-ink); font-weight: 600; font-size: var(--sc-t-sm); }
+@media (max-width: 860px) {
+  .preuve { margin-top: var(--sc-8); }
+  .preuve--a .preuve__n, .cadre, .diag__trois { grid-template-columns: 1fr; }
+  .levels--court .level + .level { border-left: 0; border-top: 1px solid var(--sc-hairline-strong); }
+  .levels--court .level, .levels--court .rail__lead { padding: var(--sc-5); }
+  .reply { max-width: none; }
+  .silence { min-height: 38svh; }
+  .preuve--a .preuve__n { gap: var(--sc-4); margin-bottom: var(--sc-6); }
+  .preuve--a .preuve__n div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--sc-4); align-items: center; border-top-width: 1px; padding-top: var(--sc-4); }
+  .preuve--a .preuve__n strong { font-size: var(--sc-t-xl); }
+  .preuve--a .preuve__n span { margin: 0; }
+  .levels--court .level { gap: var(--sc-3); }
+  .levels--court .level__list { display: flex; flex-wrap: wrap; gap: var(--sc-1) var(--sc-4); margin: 0; padding-top: var(--sc-3); }
+}
 </style>
+
 </head>
 <body>
 <a class="skip" href="#ch1">Aller au contenu</a>
@@ -416,7 +471,7 @@
     <img src="assets/logo-a2z.png" alt="A2Z Consulting" width="88" height="55">
     <span class="folio__where" aria-live="polite"><b id="folioNum"></b><span id="folioTitle">A2Z Consulting</span></span>
   </a>
-  <button class="folio__cta" type="button" data-open-demo>Réserver une démo</button>
+  <button class="folio__cta" type="button" data-open-demo>Diagnostic gratuit</button>
 </header>
 
 <main id="top">
@@ -429,12 +484,12 @@
         <h1>Chaque demande de locataire, <em>au bon gérant.</em></h1>
         <p class="title__sub">Chaque mail de votre boîte de demandes est lu, les urgences sont repérées et le bon gérant reçoit un dossier prêt à traiter.</p>
         <div class="title__actions">
-          <button class="btn" type="button" data-open-demo>Réserver une démo</button>
+          <button class="btn" type="button" data-open-demo>Demander un diagnostic gratuit</button>
           <a class="link-arrow" href="#ch3">Voir le tri en 13 secondes</a>
         </div>
         <ul class="trust" aria-label="En bref">
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Basé à Crissier (VD)</li>
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Démo de 15 min, sans engagement</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Diagnostic gratuit, sans engagement</li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>En production, hébergé en Suisse</li>
         </ul>
       </div>
@@ -458,7 +513,7 @@
           </li>
           <li class="note">
             <span class="note__ico note__ico--urgent" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v6 M8 12v.5"/></svg></span>
-            <span class="note__body"><b>Classée : sinistre, urgent</b><span>Alerte envoyée au service technique</span></span>
+            <span class="note__body"><b>Classée : sinistre, urgent</b><span>Alerte envoyée au gérant technique</span></span>
           </li>
           <li class="note">
             <span class="note__ico note__ico--ok" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span>
@@ -504,11 +559,7 @@
       </ol>
     </div>
     <div class="sc-wrap">
-      <div class="costs" data-sc-in data-sc-stagger="70">
-        <div><h3>Les urgences sont vues trop tard</h3><p>Un dégât d'eau et une demande d'attestation se ressemblent dans une boîte partagée.</p></div>
-        <div><h3>Les gérants sont interrompus</h3><p>Des demandes hors de leur périmètre arrivent chez eux, puis repartent.</p></div>
-        <div><h3>Les locataires relancent</h3><p>Sans accusé de réception, ils rappellent et renvoient leur mail.</p></div>
-      </div>
+      <div class="preuve preuve--a" data-sc-in><h3 class="preuve__t">Ce que les locataires écrivent quand leur demande se perd.</h3><p class="preuve__l">Dans les avis négatifs</p><div class="preuve__n"><div><strong>1 sur 5</strong><span>parle de délais ou d'attente</span></div><div><strong>1 sur 8</strong><span>dit ne recevoir aucune réponse</span></div><div><strong>1 sur 10</strong><span>parle de travaux ou de sinistres non traités</span></div></div><blockquote>« Ça fait 3 SEMAINES que j'ai la cuisine détruite après une fuite d'eau et ils ne répondent pas le téléphone ni les mails. »<cite>Avis Google public, régie non nommée</cite></blockquote><p class="preuve__s">492 avis Google négatifs, laissés sur 19 régies de Vaud et Genève parmi les moins bien notées. Analyse A2Z, juillet 2026.</p></div>
     </div>
     <div class="sc-wrap silence">
       <p data-sc-in>Et si la boîte de demandes se triait toute seule ?</p>
@@ -516,7 +567,7 @@
   </section>
 
   <!-- 3 · PIC · pin + surface vivante (signature : le chrono au scroll) -->
-  <section id="ch3" class="sort chap" data-sc-act="pin" data-sc-span="3.8" data-chapter="03" data-title="La boîte se trie">
+  <section id="ch3" class="sort chap" data-sc-act="pin" data-sc-span="2.8" data-chapter="03" data-title="La boîte se trie">
     <div data-sc-stage>
       <div class="sort__bg" aria-hidden="true"><img loading="lazy" src="media/v2/holo.webp" width="1600" height="889" alt=""></div>
       <div class="sort__grid">
@@ -556,31 +607,11 @@
               <dt>Immeuble</dt><dd>Av. de Morges 12, 1004 Lausanne</dd>
               <dt>Résumé</dt><dd>Fuite d'eau sous l'évier de la cuisine depuis ce matin. Risque de dégât chez le voisin du dessous.</dd>
               <dt>Étape suggérée</dt><dd>Mandater un sanitaire et confirmer le passage au locataire.</dd>
-              <dt>Attribué à</dt><dd>M. Dupuis, service technique</dd>
+              <dt>Attribué à</dt><dd>M. Dupuis, gérant technique</dd>
               <dt>Locataire informé</dt><dd>Accusé de réception envoyé à 7h42</dd>
             </dl>
           </article>
         </div>
-      </div>
-      <div class="bridge" aria-hidden="true">
-        <span class="bridge__line"></span>
-        <span class="bridge__dot"></span>
-        <span class="bridge__line"></span>
-      </div>
-      <div class="dossier__media">
-        <p class="bridge__text">Le même cas dans la démo filmée, de la boîte de réception à la réponse au locataire.</p>
-        <div class="screen">
-          <div class="screen__bar" aria-hidden="true"><i></i><i></i><i></i><span>demandes@votre-regie.ch · tri A2Z</span></div>
-          <div class="screen__view">
-            <video class="demo-vid" src="media/a2z-regies-20s-ecran.mp4" poster="media/a2z-regies-ecran-poster.jpg" muted loop playsinline preload="none" aria-label="Vidéo de la démo sur données fictives, format écran"></video>
-            <button class="mute" type="button">Activer le son</button>
-          </div>
-        </div>
-        <div class="phone">
-          <video class="demo-vid" src="media/a2z-regies-20s.mp4" poster="media/a2z-regies-poster.jpg" muted loop playsinline preload="none" aria-label="Vidéo de la démo sur données fictives, format téléphone"></video>
-          <button class="mute" type="button">Activer le son</button>
-        </div>
-        <p class="demo-cap">Données fictives. Durée : 20 s.</p>
       </div>
     </div>
   </section>
@@ -600,20 +631,28 @@
           <li><h3>Les données de vos locataires</h3><p>En production, hébergement en Suisse (Infomaniak). Les mails ne servent jamais à entraîner un modèle d'IA. Traitement limité au tri, encadré par un contrat de sous-traitance et conçu pour la nLPD. La démo publique n'utilise que des données fictives.</p></li>
         </ul>
       </div>
-      <figure class="guard__media">
-        <div class="clip"><img loading="lazy" data-sc-parallax="-1.2" src="media/v2/holo-stack.webp" width="1200" height="1590" alt="" aria-hidden="true"></div>
+      <figure class="guard__media reply" aria-label="Exemple de réponse au locataire, données fictives">
+        <p class="reply__meta">Accusé de réception · 7h42</p>
+        <p class="reply__to">À : Sophie Rochat</p>
+        <div class="reply__txt">
+          <p>Bonjour Madame Rochat,</p>
+          <p>Nous avons bien reçu votre message au sujet de la fuite sous l'évier, Av. de Morges 12. Il est transmis en urgence à M. Dupuis, gérant technique.</p>
+          <p>En attendant, fermez si possible l'arrivée d'eau sous l'évier.</p>
+          <p>Votre régie</p>
+        </div>
+        <figcaption>Le texte vient d'un modèle que vous avez validé. Exemple fictif.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 6 · assurance, choix · pan -->
-  <section class="levels chap" data-sc-act="pan" data-sc-span="3.0" data-chapter="06" data-title="Intégration">
-    <div data-sc-stage>
-      <div class="rail" data-sc-pan="0.06">
+  <section class="levels levels--court chap" data-sc-act="flow" data-chapter="06" data-title="Intégration">
+    <div class="sc-wrap">
+      <div class="cadre">
         <div class="rail__lead">
           <p class="chap__num">06 · Intégration</p>
           <h2 class="sc-display sc-display--md">Sans changer de logiciel.</h2>
-          <p class="sc-body">Il existe trois niveaux d'intégration. Seul le premier est disponible aujourd'hui.</p>
+          <p class="sc-body">Le tri part de votre messagerie actuelle. Vos gérants gardent leurs outils.</p>
         </div>
         <article class="level" style="--i:0">
           <span class="level__n">Niveau 1</span>
@@ -636,31 +675,42 @@
           <p>Connexion directe à votre logiciel de gérance, évaluée selon les accès disponibles.</p>
           <ul class="level__list"><li>Abacus</li><li>GARAIO REM</li><li>Autres, sur demande</li></ul>
         </article>
-        <p class="rail__note">Vos gérants gardent leurs outils habituels. Les mails leur arrivent déjà triés.</p>
       </div>
     </div>
   </section>
 
+  <section class="diag chap" id="diagnostic" data-sc-act="flow" data-chapter="07" data-title="Le diagnostic">
+    <div class="sc-wrap">
+      <div class="diag__tete" data-sc-in><p class="chap__num">07 · Du diagnostic au pilote</p>
+        <h2 class="sc-display sc-display--md">Jugez le tri sur vos propres mails.</h2></div>
+      <ol class="diag__trois" data-sc-in>
+        <li><h3>Un appel de 15 minutes</h3><p>La démo sur des demandes types de régie, puis un point sur votre boîte : volume, catégories, gérants, logiciel.</p><p class="diag__eng">Gratuit. Vous n'avez rien à signer.</p></li>
+        <li><h3>Un diagnostic sur 200 anciens mails</h3><p>Le tri tourne sur un export, en lecture seule. En une semaine, vous recevez un rapport : demandes au bon gérant, urgences repérées, comparaison avec votre tri actuel.</p><p class="diag__eng">Gratuit. Rien n'est envoyé à vos locataires.</p></li>
+        <li><h3>Un pilote de 60 jours</h3><p>Le tri tourne sur vos vraies demandes, selon vos règles. Votre messagerie reste en place. À la fin, vous décidez.</p><p class="diag__eng">Moins de 90 % des demandes au bon gérant sur un mois ? Ce mois n'est pas facturé. Le seuil exact est fixé avec vous après le diagnostic.</p></li>
+      </ol>
+      <p class="diag__cta"><button class="btn" type="button" data-open-demo>Demander un diagnostic gratuit</button></p>
+    </div>
+  </section>
+
   <!-- 7 · décision calme · colophon -->
-  <section id="contact" class="close chap" data-chapter="07" data-title="La démo">
+  <section id="contact" class="close chap" data-chapter="08" data-title="Vos questions">
     <div class="sc-wrap close__grid">
       <div class="sc-stack" data-sc-in data-sc-stagger="70">
-        <p class="chap__num">07 · De la démo au pilote</p>
-        <h2 class="sc-display sc-display--md">Vous voyez le tri fonctionner avant de vous engager.</h2>
-        <ol class="route">
-          <li><strong>Démo de 15 minutes.</strong> Le tri sur des demandes types de régie, puis un point sur votre boîte : volume, catégories, gérants, logiciel.</li>
-          <li><strong>Paramétrage sur vos règles.</strong> Catégories, attribution par gérant et par immeuble, ton des réponses. Votre messagerie reste en place.</li>
-          <li><strong>Pilote sur votre boîte.</strong> Le tri tourne sur vos vraies demandes. Vous mesurez, puis vous décidez. Trois régies par trimestre.</li>
-        </ol>
-        <p class="ask"><button type="button" data-open-demo>Réserver une démo</button> de 15 minutes, sans engagement. Ou écrivez à <a href="mailto:alec@a2z-consulting.ch">alec@a2z-consulting.ch</a>.</p>
+        <p class="chap__num">08 · Vos questions</p>
+        <h2 class="sc-display sc-display--md">Avant de commencer.</h2>
+        
+        <p class="ask"><button type="button" data-open-demo>Demander un diagnostic</button> gratuit, sans engagement. Ou écrivez à <a href="mailto:alec@a2z-consulting.ch">alec@a2z-consulting.ch</a>.</p>
       </div>
       <div class="faq" data-sc-in data-sc-stagger="50">
+        <details><summary>Notre logiciel, Quorum par exemple, ne le fait pas déjà ?</summary><p>Posez la question à votre éditeur. A2Z intervient avant : il trie les mails qui arrivent dans votre messagerie, avant qu'ils entrent dans votre logiciel de gérance. Il ne le remplace pas.</p></details>
+        <details><summary>Avez-vous déjà des régies clientes ?</summary><p>Pas encore, vous seriez parmi les premières. C'est pour cela que tout commence par un diagnostic gratuit : vous voyez le résultat sur vos propres mails avant de payer quoi que ce soit.</p></details>
+        <details><summary>Que se passe-t-il si A2Z s'arrête ?</summary><p>Votre boîte reste la vôtre et les mails continuent d'y arriver. Vous recevez un export de vos données, qui sont ensuite effacées sous 30 jours. Le service est résiliable chaque mois.</p></details>
         <details><summary>Faut-il changer de logiciel de gérance ?</summary><p>Non. Le tri part de votre messagerie actuelle (niveau 1). L'export CSV ou Excel et la connexion directe à votre logiciel sont des options, la seconde évaluée au cas par cas.</p></details>
         <details><summary>Où sont traitées les données des locataires ?</summary><p>En production, sur une infrastructure hébergée en Suisse (Infomaniak). La démo publique n'utilise que des demandes fictives.</p></details>
-        <details><summary>Et la nLPD ?</summary><p>Le traitement est conçu pour la nLPD : limité au tri des demandes, encadré par un contrat de sous-traitance signé avant le pilote, avec un accès restreint et journalisé.</p></details>
+        <details><summary>Et la nLPD ?</summary><p>Le traitement est conçu pour la nLPD : limité au tri des demandes, encadré par un contrat de sous-traitance signé avant le diagnostic, avec un accès restreint et journalisé.</p></details>
         <details><summary>Et si l'IA se trompe de catégorie ?</summary><p>Le gérant réattribue la demande en un clic, et les règles sont affinées pendant le pilote. En cas de doute, la demande est signalée pour vérification plutôt que classée au hasard.</p></details>
         <details><summary>Comment sont gérées les vraies urgences ?</summary><p>Fuite, panne d'ascenseur, chauffage coupé : la demande passe en tête et le gérant concerné est alerté immédiatement. Pour une situation dangereuse comme une odeur de gaz, le locataire est renvoyé vers les numéros d'urgence officiels.</p></details>
-        <details><summary>Pourquoi un programme pilote ?</summary><p>Nous accompagnons trois régies romandes par trimestre, avec des conditions de lancement. En échange, nous demandons un retour d'expérience détaillé.</p></details>
+        <details><summary>Pourquoi trois régies par trimestre ?</summary><p>Chaque mise en place est suivie personnellement, du paramétrage au bilan. Au-delà de trois par trimestre, ce suivi ne serait plus sérieux.</p></details>
       </div>
     </div>
     <div class="sc-wrap">
@@ -677,9 +727,10 @@
 <dialog class="demo" id="demoDialog" aria-labelledby="demoTitle">
   <div class="demo__inner">
     <div class="demo__head">
-      <h2 id="demoTitle">Réserver une démo de 15 minutes</h2>
+      <h2 id="demoTitle">Demander un diagnostic gratuit</h2>
       <button class="demo__close" type="button" data-close-demo aria-label="Fermer">×</button>
     </div>
+    <p class="muted">On commence par un appel de 15 minutes, avec la démo. Le diagnostic sur vos mails vient ensuite.</p>
     <form id="demoForm" method="post" action="https://n8n-uvyi.srv1516256.hstgr.cloud/webhook/a2z-demo-regie" novalidate>
       <div class="row2">
         <div class="field"><label class="f" for="f-name">Nom complet <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
@@ -687,7 +738,7 @@
       </div>
       <div class="row2">
         <div class="field"><label class="f" for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field"><label class="f" for="f-company">Nom de la régie</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+        <div class="field"><label class="f" for="f-company">Nom de la régie <span class="req">*</span></label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
       </div>
       <fieldset>
         <legend>Type de structure <span class="req">*</span></legend>
@@ -721,15 +772,15 @@
           <label><input type="radio" name="timeline" value="exploring"><span>J'explore</span></label>
         </div>
       </fieldset>
-      <div class="field"><label class="f" for="f-soft">Logiciel de gérance et messagerie</label><input id="f-soft" name="current_software" type="text" placeholder="Ex. Abacus, Outlook"></div>
+      <div class="field"><label class="f" for="f-soft">Logiciel de gérance et messagerie</label><input id="f-soft" name="current_software" type="text" placeholder="Ex. Quorum, Outlook"></div>
       <div class="field"><label class="f" for="f-info">Votre situation en quelques mots</label><textarea id="f-info" name="additional_info"></textarea></div>
       <p class="demo__err" id="demoErr" role="alert" hidden></p>
       <div><button class="btn" type="submit" id="demoSubmit">Envoyer ma demande</button></div>
-      <p class="fine">Vos informations servent uniquement à préparer la démo.</p>
+      <p class="fine">Vos informations servent uniquement à préparer l'appel.</p>
     </form>
     <div class="demo__ok" id="demoOk" hidden>
       <h3>Demande envoyée.</h3>
-      <p class="muted">Merci. Nous vous recontactons sous 48 h ouvrées pour fixer votre démo.</p>
+      <p class="muted">Merci. Nous vous recontactons sous 48 h ouvrées pour fixer l'appel.</p>
       <p><button class="btn" type="button" data-close-demo>Fermer</button></p>
     </div>
   </div>
@@ -812,9 +863,9 @@ ScrollCraft.mount(document.body);
     { t: '07:29', who: 'Nadia Perret',      addr: 'Ch. de Montelly 21, Lausanne', txt: 'Le décompte de chauffage 2025 me paraît très élevé…', cat: 'Comptabilité', urg: 'Normale', to: 'Mme Cuendet, comptabilité', rank: 2 },
     { t: '07:33', who: 'Jean-Pierre Favre', addr: 'Ch. des Pâquerettes 4, Renens', txt: 'Je souhaite résilier mon bail pour la prochaine échéance…', cat: 'Bail', urg: 'Normale', to: 'M. Monnier, gérance', rank: 3 },
     { t: '07:36', who: 'Claire Monnet',     addr: 'PPE Les Tilleuls, Morges', txt: 'Quand aura lieu la prochaine assemblée générale ?', cat: 'PPE', urg: 'Basse', to: 'Mme Berset, administration PPE', rank: 4 },
-    { t: '07:38', who: 'Luca Ferreira',     addr: 'Av. de Cour 55, Lausanne', txt: "L'ascenseur fait un bruit étrange depuis hier soir…", cat: 'Technique', urg: 'Normale', to: 'M. Dupuis, service technique', rank: 1 },
+    { t: '07:38', who: 'Luca Ferreira',     addr: 'Av. de Cour 55, Lausanne', txt: "L'ascenseur fait un bruit étrange depuis hier soir…", cat: 'Technique', urg: 'Normale', to: 'M. Dupuis, gérant technique', rank: 1 },
     { t: '07:40', who: 'Sarah Keller',      addr: 'Rte de Genève 102, Prilly', txt: "Pourriez-vous m'envoyer une copie de mon bail ?", cat: 'Bail', urg: 'Basse', to: 'M. Monnier, gérance', rank: 5 },
-    { t: '07:42', who: 'Sophie Rochat',     addr: 'Av. de Morges 12, Lausanne', txt: "L'eau coule sous l'évier de la cuisine depuis ce matin…", cat: 'Sinistre', urg: 'Urgent', to: 'M. Dupuis, service technique · alerte envoyée', rank: 0, focus: true },
+    { t: '07:42', who: 'Sophie Rochat',     addr: 'Av. de Morges 12, Lausanne', txt: "L'eau coule sous l'évier de la cuisine depuis ce matin…", cat: 'Sinistre', urg: 'Urgent', to: 'M. Dupuis, gérant technique · alerte envoyée', rank: 0, focus: true },
     { t: '07:44', who: 'Thomas Gilliéron',  addr: "Rue de l'Industrie 3, Crissier", txt: 'Mon loyer de novembre est-il bien arrivé ?', cat: 'Comptabilité', urg: 'Basse', to: 'Mme Cuendet, comptabilité', rank: 6 }
   ];
   var list = document.getElementById('inbox');
@@ -918,10 +969,10 @@ ScrollCraft.mount(document.body);
     e.preventDefault();
     err.hidden = true;
     var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
-    var type = form.querySelector('input[name=activity_type]:checked');
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !type) {
-      fail('Merci d\'indiquer votre nom, un email valide et le type de structure.');
-      (!name ? form.elements.name : !type ? form.querySelector('input[name=activity_type]') : form.elements.email).focus();
+    var type = form.querySelector('input[name=activity_type]:checked'), company = form.elements.company.value.trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !company || !type) {
+      fail('Merci d\'indiquer votre nom, un email valide, le nom de la régie et le type de structure.');
+      (!name ? form.elements.name : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? form.elements.email : !company ? form.elements.company : !type ? form.querySelector('input[name=activity_type]') : form.elements.email).focus();
       return;
     }
     var data = {};
