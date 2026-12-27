@@ -459,6 +459,46 @@
   .levels--court .level { gap: var(--sc-3); }
   .levels--court .level__list { display: flex; flex-wrap: wrap; gap: var(--sc-1) var(--sc-4); margin: 0; padding-top: var(--sc-3); }
 }
+
+  /* ---- donnees en Suisse, photos (27.12.2026) ---- */
+  .conf { padding-block: var(--sc-9); }
+  .conf h2 { margin: 0 0 var(--sc-5); }
+  .conf__carte { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); background: var(--a2z-card); border-radius: var(--sc-r-lg); overflow: hidden; }
+  .conf__txt { padding: clamp(1.5rem,4vw,4rem); align-self: center; }
+  .conf__txt .sc-body { max-width: 52ch; margin: 0; }
+  .conf__carte figure { margin: 0; position: relative; min-height: 26rem; }
+  .conf__carte img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .conf__eng { list-style: none; margin: var(--sc-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--sc-6); }
+  .conf__eng li { border-top: 1px solid var(--sc-hairline-strong); padding-top: var(--sc-4); }
+  .conf__eng h3 { font: 600 var(--sc-t-base)/1.3 var(--sc-font-display); margin: 0 0 var(--sc-2); }
+  .conf__eng p { margin: 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+  .conf__note { margin: var(--sc-6) 0 0; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .conf__note a { color: var(--sc-ink); text-underline-offset: .2em; }
+  .conf__chez { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-3) var(--sc-4); margin-top: var(--sc-6); padding-top: var(--sc-5); border-top: 1px solid var(--sc-hairline-strong); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+  .conf__carte .conf__logo { position: static; width: clamp(10rem,17vw,14rem); height: auto; }
+  .conf__ico { width: 1.75rem; height: 1.75rem; flex: none; fill: none; stroke: #0098FF; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .conf__eng .conf__ico { display: block; margin-bottom: var(--sc-3); }
+  .conf__carte figcaption { position: absolute; left: var(--sc-4); right: var(--sc-4); bottom: var(--sc-4); display: flex; align-items: center; gap: var(--sc-3); padding: var(--sc-3); background: rgba(18,18,18,.92); border-radius: var(--sc-r-md); font-size: var(--sc-t-sm); line-height: 1.35; color: var(--sc-ink-soft); }
+  .conf__carte figcaption img { position: static; width: 2.75rem; height: 2.75rem; flex: none; }
+  .conf__carte figcaption b { display: flex; align-items: center; gap: .4em; color: var(--sc-ink); }
+  .conf__carte figcaption .conf__ico { width: 1.1em; height: 1.1em; stroke-width: 2.25; }
+  .conf__note { display: flex; align-items: center; gap: var(--sc-3); }
+  .photo { margin: var(--sc-6) 0 0; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: var(--sc-r-md); }
+  .photo--rapport img { aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 32%; }
+  .silence.silence--photo { position: relative; min-height: 88svh; margin-top: var(--sc-9); overflow: hidden; padding-inline: max(var(--sc-gutter), calc((100% - var(--sc-maxw)) / 2 + var(--sc-gutter))); }
+  .silence__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+  .silence--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--sc-canvas) 0%, rgba(18,18,18,0) 22%, rgba(18,18,18,0) 78%, var(--sc-canvas) 100%), linear-gradient(90deg, var(--sc-canvas) 0%, var(--sc-canvas) 30%, rgba(18,18,18,.93) 38%, rgba(18,18,18,.62) 47%, rgba(18,18,18,0) 66%); }
+  .silence--photo p { position: relative; z-index: 1; margin: 0; text-align: left; max-width: 11ch; }
+  @media (max-width: 860px) {
+    .conf__carte { grid-template-columns: 1fr; }
+    .conf__carte figure { min-height: 0; aspect-ratio: 4 / 3; }
+    .conf__carte img { object-position: 50% 35%; }
+    .conf__eng { grid-template-columns: 1fr; gap: var(--sc-4); }
+    .photo--rapport img { aspect-ratio: 3 / 2; }
+    .silence.silence--photo { min-height: 78svh; align-items: end; padding-bottom: var(--sc-8); }
+    .silence--photo::after { background: linear-gradient(0deg, var(--sc-canvas) 4%, rgba(18,18,18,.8) 34%, rgba(18,18,18,0) 66%, rgba(18,18,18,0) 88%, var(--sc-canvas) 100%); }
+  }
 </style>
 
 </head>
@@ -561,7 +601,8 @@
     <div class="sc-wrap">
       <div class="preuve preuve--a" data-sc-in><h3 class="preuve__t">Ce que les locataires écrivent quand leur demande se perd.</h3><p class="preuve__l">Dans les avis négatifs</p><div class="preuve__n"><div><strong>1 sur 5</strong><span>parle de délais ou d'attente</span></div><div><strong>1 sur 8</strong><span>dit ne recevoir aucune réponse</span></div><div><strong>1 sur 10</strong><span>parle de travaux ou de sinistres non traités</span></div></div><blockquote>« Ça fait 3 SEMAINES que j'ai la cuisine détruite après une fuite d'eau et ils ne répondent pas le téléphone ni les mails. »<cite>Avis Google public, régie non nommée</cite></blockquote><p class="preuve__s">492 avis Google négatifs, laissés sur 19 régies de Vaud et Genève parmi les moins bien notées. Analyse A2Z, juillet 2026.</p></div>
     </div>
-    <div class="sc-wrap silence">
+    <div class="silence silence--photo">
+      <img class="silence__img" loading="lazy" src="media/v3/equipe-800.webp" srcset="media/v3/equipe-800.webp 800w, media/v3/equipe-1600.webp 1600w" sizes="100vw" width="2048" height="1152" alt="">
       <p data-sc-in>Et si la boîte de demandes se triait toute seule ?</p>
     </div>
   </section>
@@ -598,6 +639,7 @@
           <p class="chap__num">04 · Ce que reçoit le gérant</p>
           <h2 class="sc-display sc-display--md">Le gérant reçoit un dossier prêt à traiter.</h2>
           <p class="sc-body">Le dossier contient un résumé de la demande, sa catégorie, son urgence et la prochaine étape suggérée. Pour un sinistre, le gérant reçoit aussi une alerte immédiate.</p>
+          <figure class="photo"><img class="" loading="lazy" src="media/v3/gerante-800.webp" srcset="media/v3/gerante-800.webp 800w, media/v3/gerante-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 44vw" width="1872" height="1248" alt="Une gérante au téléphone à son bureau, un stylo à la main."></figure>
         </div>
         <div class="dossier__file" data-sc-in>
           <article class="file" aria-label="Exemple de dossier préparé, données fictives">
@@ -628,7 +670,6 @@
         <ul class="ledger" data-sc-in data-sc-stagger="80">
           <li><h3>Aucune consigne improvisée</h3><p>Les réponses suivent vos modèles. Pour une odeur de gaz ou un incendie, le locataire est renvoyé vers les numéros d'urgence officiels et votre équipe est alertée.</p></li>
           <li><h3>Le contrôle reste humain</h3><p>En cas de doute sur la catégorie ou l'urgence, la demande est signalée pour vérification. Un gérant peut la réattribuer en un clic.</p></li>
-          <li><h3>Les données de vos locataires</h3><p>En production, hébergement en Suisse (Infomaniak). Les mails ne servent jamais à entraîner un modèle d'IA. Traitement limité au tri, encadré par un contrat de sous-traitance et conçu pour la nLPD. La démo publique n'utilise que des données fictives.</p></li>
         </ul>
       </div>
       <figure class="guard__media reply" aria-label="Exemple de réponse au locataire, données fictives">
@@ -645,12 +686,16 @@
     </div>
   </section>
 
+  <section class="conf chap" id="donnees" data-sc-act="flow" data-chapter="06" data-title="Vos données">
+    <div class="sc-wrap"><div class="conf__carte" data-sc-in><div class="conf__txt"><p class="chap__num">06 · Vos données</p><h2 class="sc-display sc-display--md">Les données de vos locataires ne quittent pas la Suisse.</h2><p class="sc-body">Le tri et l'IA tournent chez Infomaniak, un hébergeur suisse, dans ses centres de données en Suisse. Aucun mail n'est envoyé à ChatGPT ni à un autre service d'IA étranger.</p><div class="conf__chez"><span>Hébergé chez</span><img class="conf__logo" src="media/v3/infomaniak.svg" alt="Infomaniak" loading="lazy"></div></div><figure><img class="" loading="lazy" src="media/v3/lac-800.webp" srcset="media/v3/lac-800.webp 800w, media/v3/lac-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 44vw" width="1536" height="2048" alt="Une femme travaille dans un bureau avec vue sur le lac Léman et les Alpes."><figcaption><img src="media/v3/infomaniak-k.svg" alt="" loading="lazy"><span><b><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>Données privées</b>Centres de données Infomaniak, en Suisse</span></figcaption></figure></div><ul class="conf__eng" data-sc-in><li><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /><rect width="20" height="8" x="2" y="14" rx="2" ry="2" /><line x1="6" x2="6.01" y1="6" y2="6" /><line x1="6" x2="6.01" y1="18" y2="18" /></svg><h3>Une IA hébergée en Suisse</h3><p>Des modèles open source, exécutés dans les centres de données suisses d'Infomaniak.</p></li><li><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></svg><h3>Aucun entraînement</h3><p>Infomaniak n'enregistre pas les requêtes envoyées à l'IA et ne les utilise pas pour entraîner les modèles.</p></li><li><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg><h3>Un usage limité au tri</h3><p>Vos mails servent à trier vos demandes, et à rien d'autre. L'accès est restreint et journalisé.</p></li><li><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m14 20 2 2 4-4" /></svg><h3>Un contrat signé avant</h3><p>Un contrat de sous-traitance est signé avant le diagnostic. Si vous arrêtez, vos données sont effacées sous 30 jours.</p></li></ul><p class="conf__note"><svg class="conf__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg><span>Votre messagerie reste chez votre fournisseur actuel (Outlook, Gmail ou Infomaniak). <a href="https://www.infomaniak.com/fr/hebergement/ai-services" target="_blank" rel="noopener">Lire les engagements d'Infomaniak sur l'IA</a></span></p></div>
+  </section>
+
   <!-- 6 · assurance, choix · pan -->
-  <section class="levels levels--court chap" data-sc-act="flow" data-chapter="06" data-title="Intégration">
+  <section class="levels levels--court chap" data-sc-act="flow" data-chapter="07" data-title="Intégration">
     <div class="sc-wrap">
       <div class="cadre">
         <div class="rail__lead">
-          <p class="chap__num">06 · Intégration</p>
+          <p class="chap__num">07 · Intégration</p>
           <h2 class="sc-display sc-display--md">Sans changer de logiciel.</h2>
           <p class="sc-body">Le tri part de votre messagerie actuelle. Vos gérants gardent leurs outils.</p>
         </div>
@@ -679,10 +724,11 @@
     </div>
   </section>
 
-  <section class="diag chap" id="diagnostic" data-sc-act="flow" data-chapter="07" data-title="Le diagnostic">
+  <section class="diag chap" id="diagnostic" data-sc-act="flow" data-chapter="08" data-title="Le diagnostic">
     <div class="sc-wrap">
-      <div class="diag__tete" data-sc-in><p class="chap__num">07 · Du diagnostic au pilote</p>
+      <div class="diag__tete" data-sc-in><p class="chap__num">08 · Du diagnostic au pilote</p>
         <h2 class="sc-display sc-display--md">Jugez le tri sur vos propres mails.</h2></div>
+      <figure class="photo photo--rapport" data-sc-in><img class="" loading="lazy" src="media/v3/rapport-800.webp" srcset="media/v3/rapport-800.webp 800w, media/v3/rapport-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 82rem" width="1872" height="1248" alt="Deux personnes relisent un rapport imprimé à une table de réunion."></figure>
       <ol class="diag__trois" data-sc-in>
         <li><h3>Un appel de 15 minutes</h3><p>La démo sur des demandes types de régie, puis un point sur votre boîte : volume, catégories, gérants, logiciel.</p><p class="diag__eng">Gratuit. Vous n'avez rien à signer.</p></li>
         <li><h3>Un diagnostic sur 200 anciens mails</h3><p>Le tri tourne sur un export, en lecture seule. En une semaine, vous recevez un rapport : demandes au bon gérant, urgences repérées, comparaison avec votre tri actuel.</p><p class="diag__eng">Gratuit. Rien n'est envoyé à vos locataires.</p></li>
@@ -693,13 +739,14 @@
   </section>
 
   <!-- 7 · décision calme · colophon -->
-  <section id="contact" class="close chap" data-chapter="08" data-title="Vos questions">
+  <section id="contact" class="close chap" data-chapter="09" data-title="Vos questions">
     <div class="sc-wrap close__grid">
       <div class="sc-stack" data-sc-in data-sc-stagger="70">
-        <p class="chap__num">08 · Vos questions</p>
+        <p class="chap__num">09 · Vos questions</p>
         <h2 class="sc-display sc-display--md">Avant de commencer.</h2>
         
         <p class="ask"><button type="button" data-open-demo>Demander un diagnostic</button> gratuit, sans engagement. Ou écrivez à <a href="mailto:alec@a2z-consulting.ch">alec@a2z-consulting.ch</a>.</p>
+        <figure class="photo"><img class="" loading="lazy" src="media/v3/depannage-800.webp" srcset="media/v3/depannage-800.webp 800w, media/v3/depannage-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 44vw" width="1872" height="1248" alt="Un sanitaire répare le tuyau sous un évier, la locataire à côté de lui."></figure>
       </div>
       <div class="faq" data-sc-in data-sc-stagger="50">
         <details><summary>Notre logiciel, Quorum par exemple, ne le fait pas déjà ?</summary><p>Posez la question à votre éditeur. A2Z intervient avant : il trie les mails qui arrivent dans votre messagerie, avant qu'ils entrent dans votre logiciel de gérance. Il ne le remplace pas.</p></details>
@@ -716,7 +763,7 @@
     <div class="sc-wrap">
       <footer class="colophon">
         <span><img src="assets/logo-a2z.png" alt="" width="80" height="50">A2Z Consulting · Crissier, Vaud</span>
-        <span>Exemples et démonstrations réalisés sur des données fictives.</span>
+        <span>Exemples et démonstrations réalisés sur des données fictives. Photos d'illustration créées par IA.</span>
         <span>© 2026 A2Z Consulting</span>
       </footer>
     </div>
