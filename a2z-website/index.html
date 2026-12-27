@@ -499,6 +499,27 @@
     .silence.silence--photo { min-height: 78svh; align-items: end; padding-bottom: var(--sc-8); }
     .silence--photo::after { background: linear-gradient(0deg, var(--sc-canvas) 4%, rgba(18,18,18,.8) 34%, rgba(18,18,18,0) 66%, rgba(18,18,18,0) 88%, var(--sc-canvas) 100%); }
   }
+
+  /* ---- calculateur (27.12.2026) ---- */
+  .calc { margin-top: var(--sc-9); }
+  .calc__t { font: 600 var(--sc-t-2xl)/1.08 var(--sc-font-display); letter-spacing: var(--sc-track-tight); margin: 0 0 var(--sc-6); text-wrap: balance; }
+  .calc__n { margin: var(--sc-6) 0 0; font-size: var(--sc-t-xs); color: var(--sc-ink-soft); max-width: 62ch; }
+  .calc__r p { margin: var(--sc-3) 0 0; }
+  .calc__r .calc__h { margin: 0; font: 600 var(--sc-t-lg)/1 var(--sc-font-display); }
+  .calc__h strong { display: block; font-size: clamp(3.5rem,8vw,6.5rem); line-height: 1; letter-spacing: var(--sc-track-tight); font-variant-numeric: tabular-nums; white-space: nowrap; margin-bottom: var(--sc-2); }
+  .calc__r b { font-variant-numeric: tabular-nums; }
+  .calc :is(input,button):focus-visible { outline: 2px solid var(--a2z-lav); outline-offset: 3px; }
+  .silence--photo .silence__txt { position: relative; z-index: 1; }
+  .silence--photo p.silence__s { font: 500 var(--sc-t-lg)/1.45 var(--sc-font-text); letter-spacing: 0; max-width: 27ch; margin-top: var(--sc-5); }
+  .calc--a { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(1.5rem,5vw,5rem); align-items: stretch; }
+  .calc__c { display: grid; grid-template-columns: 1fr auto; gap: var(--sc-2) var(--sc-4); padding-block: var(--sc-4); border-top: 1px solid var(--sc-hairline-strong); }
+  .calc__c label { font-weight: 600; } .calc__c output { font: 600 var(--sc-t-lg)/1 var(--sc-font-display); font-variant-numeric: tabular-nums; }
+  .calc__c input, .calc__c small { grid-column: 1 / -1; } .calc__c small { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); }
+  .calc input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--a2z-vio); cursor: pointer; }
+  .calc--a .calc__r { background: #EFEDE8; color: #1B1A1D; border-radius: var(--sc-r-lg); padding: clamp(1.5rem,4vw,3.5rem); display: flex; flex-direction: column; justify-content: center; }
+  .calc--a .calc__n { margin: 0; }
+  .calc--a { row-gap: var(--sc-5); }
+  @media (max-width: 860px) { .calc--a { grid-template-columns: 1fr; } }
 </style>
 
 </head>
@@ -601,9 +622,15 @@
     <div class="sc-wrap">
       <div class="preuve preuve--a" data-sc-in><h3 class="preuve__t">Ce que les locataires écrivent quand leur demande se perd.</h3><p class="preuve__l">Dans les avis négatifs</p><div class="preuve__n"><div><strong>1 sur 5</strong><span>parle de délais ou d'attente</span></div><div><strong>1 sur 8</strong><span>dit ne recevoir aucune réponse</span></div><div><strong>1 sur 10</strong><span>parle de travaux ou de sinistres non traités</span></div></div><blockquote>« Ça fait 3 SEMAINES que j'ai la cuisine détruite après une fuite d'eau et ils ne répondent pas le téléphone ni les mails. »<cite>Avis Google public, régie non nommée</cite></blockquote><p class="preuve__s">492 avis Google négatifs, laissés sur 19 régies de Vaud et Genève parmi les moins bien notées. Analyse A2Z, juillet 2026.</p></div>
     </div>
+    <div class="sc-wrap">
+      <div class="calc calc--a" id="calc" data-sc-in><div class="calc__e"><h3 class="calc__t">Combien d'heures le tri vous prend-il ?</h3><div class="calc__c"><label for="c-dem">Demandes de locataires par jour</label><output for="c-dem">40</output><input id="c-dem" type="range" min="5" max="200" step="5" value="40"><small>Mails de la boîte de demandes, un jour normal.</small></div><div class="calc__c"><label for="c-min">Minutes par demande</label><output for="c-min">3</output><input id="c-min" type="range" min="1" max="10" step="1" value="3"><small>Ouvrir, comprendre, retrouver le locataire, transférer, répondre.</small></div></div><div class="calc__r" aria-live="polite"><p class="calc__h"><strong data-c="mois">40 h</strong> par mois</p><p>Soit <b data-c="jour">2 h</b> par jour à lire et transférer des mails.</p><p>Si rien ne change, cela fera <b data-c="an">480 h</b> sur un an.</p></div><p class="calc__n">Calcul sur vos chiffres, avec 20 jours ouvrés par mois. C'est le temps passé au tri aujourd'hui, pas une économie promise : le diagnostic montre ce que l'IA peut reprendre sur vos mails.</p></div>
+    </div>
     <div class="silence silence--photo">
       <img class="silence__img" loading="lazy" src="media/v3/equipe-800.webp" srcset="media/v3/equipe-800.webp 800w, media/v3/equipe-1600.webp 1600w" sizes="100vw" width="2048" height="1152" alt="">
-      <p data-sc-in>Et si la boîte de demandes se triait toute seule ?</p>
+      <div class="silence__txt" data-sc-in>
+        <p>Et si la boîte de demandes se triait toute seule ?</p>
+        <p class="silence__s">Le matin, vos gérants ouvrent des dossiers prêts. Les urgences sont déjà en haut.</p>
+      </div>
     </div>
   </section>
 
@@ -751,6 +778,8 @@
       <div class="faq" data-sc-in data-sc-stagger="50">
         <details><summary>Notre logiciel, Quorum par exemple, ne le fait pas déjà ?</summary><p>Posez la question à votre éditeur. A2Z intervient avant : il trie les mails qui arrivent dans votre messagerie, avant qu'ils entrent dans votre logiciel de gérance. Il ne le remplace pas.</p></details>
         <details><summary>Avez-vous déjà des régies clientes ?</summary><p>Pas encore, vous seriez parmi les premières. C'est pour cela que tout commence par un diagnostic gratuit : vous voyez le résultat sur vos propres mails avant de payer quoi que ce soit.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Le prix dépend de votre volume de demandes. Vous recevez une offre écrite après le diagnostic, avant tout engagement.</p></details>
+        <details><summary>Combien de temps cela demande-t-il à notre équipe ?</summary><p>Un appel de 15 minutes, un export de 200 anciens mails, puis la validation de vos règles et de vos modèles de réponse.</p></details>
         <details><summary>Que se passe-t-il si A2Z s'arrête ?</summary><p>Votre boîte reste la vôtre et les mails continuent d'y arriver. Vous recevez un export de vos données, qui sont ensuite effacées sous 30 jours. Le service est résiliable chaque mois.</p></details>
         <details><summary>Faut-il changer de logiciel de gérance ?</summary><p>Non. Le tri part de votre messagerie actuelle (niveau 1). L'export CSV ou Excel et la connexion directe à votre logiciel sont des options, la seconde évaluée au cas par cas.</p></details>
         <details><summary>Où sont traitées les données des locataires ?</summary><p>En production, sur une infrastructure hébergée en Suisse (Infomaniak). La démo publique n'utilise que des demandes fictives.</p></details>
@@ -1040,6 +1069,26 @@ ScrollCraft.mount(document.body);
     }
   });
 })();
+</script>
+<script>
+  // Calculateur : tout se passe dans la page, rien n'est envoyé.
+  (() => {
+    const c = document.getElementById('calc'); if (!c) return;
+    const d = c.querySelector('#c-dem'), m = c.querySelector('#c-min'), ES = '\u00a0';
+    const val = e => Math.min(+e.max, Math.max(+e.min, +e.value || +e.min));
+    const hm = t => { const h = Math.floor(t / 60), r = t % 60; return h ? h + ES + 'h' + (r ? ES + String(r).padStart(2, '0') : '') : r + ES + 'min'; };
+    const hr = t => String(Math.round(t / 60)).replace(/\B(?=(\d{3})+$)/g, '\u2019') + ES + 'h';
+    const maj = () => {
+      const t = val(d) * val(m);
+      const v = { jour: hm(t), mois: t * 20 < 60 ? hm(t * 20) : hr(t * 20), an: hr(t * 240) };
+      for (const k in v) c.querySelector('[data-c=' + k + ']').textContent = v[k];
+      c.querySelectorAll('output').forEach(o => { o.value = c.querySelector('#' + o.htmlFor).value; });
+    };
+    c.addEventListener('input', maj);
+    c.addEventListener('change', e => { e.target.value = val(e.target); maj(); });
+    c.addEventListener('click', e => { const p = e.target.dataset.pas; if (!p) return; const i = e.target.parentElement.querySelector('input'); i.value = +i.value + +p; i.value = val(i); maj(); });
+    maj();
+  })();
 </script>
 </body>
 </html>
