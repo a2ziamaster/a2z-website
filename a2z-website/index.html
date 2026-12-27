@@ -412,23 +412,6 @@
   .sort__head h2 { font-size: clamp(1.8rem, 2.75vw, 2.75rem); }
 }
 .silence { min-height: 46svh; }
-.preuve { margin-top: var(--sc-9); }
-.preuve blockquote { margin: 0; font: 500 var(--sc-t-xl)/1.3 var(--sc-font-display); letter-spacing: var(--sc-track-snug); text-wrap: pretty; }
-.preuve cite { display: block; margin-top: var(--sc-4); font: 400 var(--sc-t-sm)/1.4 var(--sc-font-text); letter-spacing: 0; color: var(--sc-ink-soft); }
-.preuve__s { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin: var(--sc-6) 0 0; }
-.preuve__n strong { display: block; font: 600 var(--sc-t-2xl)/1 var(--sc-font-display); letter-spacing: var(--sc-track-tight); }
-.preuve__n span { display: block; margin-top: var(--sc-3); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
-.preuve__t { font: 600 var(--sc-t-xl)/1.15 var(--sc-font-display); letter-spacing: var(--sc-track-snug); margin: 0 0 var(--sc-7); max-width: 24ch; }
-.preuve--a .preuve__n { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--sc-6); margin-bottom: var(--sc-8); }
-.preuve--a .preuve__n div { border-top: 2px solid var(--sc-ink); padding-top: var(--sc-5); }
-.preuve--a blockquote { max-width: 34ch; }
-.preuve__l { margin: 0 0 var(--sc-5); font-weight: 600; font-size: var(--sc-t-sm); }
-.reply { background: #EFEDE8; color: #1B1A1D; border-radius: var(--sc-r-md); padding: var(--sc-6); }
-.reply p { margin: 0 0 var(--sc-4); }
-.reply__meta, .reply__to { font-size: var(--sc-t-sm); color: #56525C; }
-.reply .reply__meta { margin-bottom: var(--sc-1); }
-.reply .reply__to { padding-bottom: var(--sc-4); border-bottom: 1px solid #CFCBC4; }
-.reply figcaption { color: #56525C; border-top: 1px solid #CFCBC4; padding-top: var(--sc-4); margin: 0; }
 .levels--court { padding-block: var(--sc-9); }
 .cadre { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-md); }
 .levels--court .rail__lead { grid-column: 1 / -1; width: auto; padding: var(--sc-6) var(--sc-6) var(--sc-7); border-bottom: 1px solid var(--sc-hairline-strong); }
@@ -446,16 +429,10 @@
 .diag__trois p { margin: 0 0 var(--sc-5); color: var(--sc-ink-soft); }
 .diag__trois .diag__eng { margin: auto 0 0; background: var(--a2z-card); border-radius: var(--sc-r-sm); padding: var(--sc-4); color: var(--sc-ink); font-weight: 600; font-size: var(--sc-t-sm); }
 @media (max-width: 860px) {
-  .preuve { margin-top: var(--sc-8); }
-  .preuve--a .preuve__n, .cadre, .diag__trois { grid-template-columns: 1fr; }
+  .cadre, .diag__trois { grid-template-columns: 1fr; }
   .levels--court .level + .level { border-left: 0; border-top: 1px solid var(--sc-hairline-strong); }
   .levels--court .level, .levels--court .rail__lead { padding: var(--sc-5); }
-  .reply { max-width: none; }
   .silence { min-height: 38svh; }
-  .preuve--a .preuve__n { gap: var(--sc-4); margin-bottom: var(--sc-6); }
-  .preuve--a .preuve__n div { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--sc-4); align-items: center; border-top-width: 1px; padding-top: var(--sc-4); }
-  .preuve--a .preuve__n strong { font-size: var(--sc-t-xl); }
-  .preuve--a .preuve__n span { margin: 0; }
   .levels--court .level { gap: var(--sc-3); }
   .levels--court .level__list { display: flex; flex-wrap: wrap; gap: var(--sc-1) var(--sc-4); margin: 0; padding-top: var(--sc-3); }
 }
@@ -516,10 +493,47 @@
   .calc__c label { font-weight: 600; } .calc__c output { font: 600 var(--sc-t-lg)/1 var(--sc-font-display); font-variant-numeric: tabular-nums; }
   .calc__c input, .calc__c small { grid-column: 1 / -1; } .calc__c small { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); }
   .calc input[type=range] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--a2z-vio); cursor: pointer; }
-  .calc--a .calc__r { background: #EFEDE8; color: #1B1A1D; border-radius: var(--sc-r-lg); padding: clamp(1.5rem,4vw,3.5rem); display: flex; flex-direction: column; justify-content: center; }
   .calc--a .calc__n { margin: 0; }
   .calc--a { row-gap: var(--sc-5); }
   @media (max-width: 860px) { .calc--a { grid-template-columns: 1fr; } }
+
+  /* ---- mail dans une fenetre sombre, resultat assorti ---- */
+  .fen p { margin: 0; } .fen time { color: var(--sc-ink-soft); font-size: var(--sc-t-xs); margin-left: auto; }
+  .fen, .fen__c { min-width: 0; }
+  .fen__c { background: #1D1B21; border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-lg); }
+  .fen__r { padding: var(--sc-5); line-height: 1.6; } .fen__r p + p { margin-top: var(--sc-4); }
+  .calc--a .calc__r { border-left: 1px solid var(--sc-hairline-strong); padding-left: clamp(1.5rem,4vw,3.5rem); display: flex; flex-direction: column; justify-content: center; }
+  .calc--a .calc__h strong { color: var(--a2z-vio); }
+  @media (max-width: 860px) { .calc--a .calc__r { border-left: 0; padding-left: 0; } .guard__grid { grid-template-columns: minmax(0,1fr); } .fen.guard__media { max-width: none; } }
+
+  /* ---- icones, mail explicite, section 02 (27.12.2026) ---- */
+  .ic { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .fen__h { display: flex; align-items: center; gap: var(--sc-3); padding: var(--sc-4) var(--sc-5); border-bottom: 1px solid var(--sc-hairline); font-size: var(--sc-t-sm); } .fen__h .ic { color: var(--a2z-vio); }
+  .fen__d { display: grid; grid-template-columns: auto minmax(0,1fr); gap: var(--sc-2) var(--sc-4); margin: 0; padding: var(--sc-4) var(--sc-5); border-bottom: 1px solid var(--sc-hairline); font-size: var(--sc-t-sm); } .fen__d dt { color: var(--sc-ink-soft); } .fen__d dd { margin: 0; overflow-wrap: anywhere; }
+  .fen__b { display: flex; gap: var(--sc-6); padding: var(--sc-4) var(--sc-5); border-top: 1px solid var(--sc-hairline); font-size: var(--sc-t-sm); color: var(--sc-ink-soft); } .fen__b span { display: inline-flex; align-items: center; gap: var(--sc-2); }
+  .avis__t { font: 600 var(--sc-t-2xl)/1.08 var(--sc-font-display); letter-spacing: var(--sc-track-tight); margin: 0 0 var(--sc-6); text-wrap: balance; }
+  .avis blockquote { margin: 0; font: 500 var(--sc-t-lg)/1.45 var(--sc-font-display); text-wrap: pretty; } .avis cite { display: block; margin-top: var(--sc-3); font: 400 var(--sc-t-sm)/1.4 var(--sc-font-text); color: var(--sc-ink-soft); }
+  .avis__s { font-size: var(--sc-t-xs); color: var(--sc-ink-soft); margin: var(--sc-6) 0 0; }
+  .avis__n .ic { color: var(--a2z-vio); width: 1.75rem; height: 1.75rem; } .avis__n strong { display: block; font: 600 var(--sc-t-xl)/1.1 var(--sc-font-display); } .avis__n span { color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
+  .tri__tete { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.7fr); gap: clamp(1.5rem,5vw,5rem); align-items: end; }
+  .tri__tete h2 { margin: 0; } .tri__tete .sc-body { margin: 0; }
+  .chaine { list-style: none; margin: var(--sc-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .chaine li { position: relative; padding-right: var(--sc-5); font: 500 var(--sc-t-base)/1.35 var(--sc-font-display); }
+  .chaine li:not(:last-child)::before { content: ""; position: absolute; top: 2rem; left: 4rem; right: 0; height: 1px; background: var(--sc-hairline-strong); }
+  .chaine span { display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: var(--sc-4); border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-md); background: var(--a2z-card); color: var(--a2z-vio); }
+  .chaine .ic { width: 1.6rem; height: 1.6rem; }
+  .attente { position: relative; overflow: hidden; min-height: 84svh; margin-top: var(--sc-8); display: grid; align-items: center; padding-inline: max(var(--sc-gutter), calc((100% - var(--sc-maxw)) / 2 + var(--sc-gutter))); }
+  .attente__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+  .attente::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--sc-canvas) 0%, rgba(18,18,18,0) 24%, rgba(18,18,18,0) 76%, var(--sc-canvas) 100%), linear-gradient(90deg, var(--sc-canvas) 0%, rgba(18,18,18,.86) 34%, rgba(18,18,18,0) 66%); }
+  .attente__txt { position: relative; z-index: 1; max-width: 33rem; }
+  .avis__n { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--sc-6); margin-top: var(--sc-5); } .avis__n div { display: flex; gap: var(--sc-4); align-items: flex-start; } .avis__n p { margin: 0; }
+  @media (max-width: 860px) {
+    .tri__tete, .avis__n { grid-template-columns: 1fr; } .avis__n { gap: var(--sc-5); }
+    .chaine { grid-template-columns: 1fr; margin-top: var(--sc-7); } .chaine li { display: flex; align-items: center; gap: var(--sc-4); padding: 0 0 var(--sc-5); }
+    .chaine span { width: 3.25rem; height: 3.25rem; margin: 0; flex: none; } .chaine li:not(:last-child)::before { top: 3.25rem; bottom: 0; left: 1.6rem; right: auto; width: 1px; height: auto; }
+    .attente { min-height: 92svh; align-items: end; padding-bottom: var(--sc-7); }
+    .attente::after { background: linear-gradient(0deg, var(--sc-canvas) 6%, rgba(18,18,18,.9) 42%, rgba(18,18,18,0) 70%, rgba(18,18,18,0) 88%, var(--sc-canvas) 100%); }
+  }
 </style>
 
 </head>
@@ -605,23 +619,9 @@
 
   <!-- 2 · tension puis silence · flow + in -->
   <section class="manual chap" data-chapter="02" data-title="Le tri manuel">
-    <div class="sc-wrap manual__grid">
-      <div class="sc-stack" data-sc-in data-sc-stagger="60">
-        <p class="chap__num">02 · Le tri</p>
-        <h2 class="sc-display sc-display--md">Avant que le bon gérant soit prévenu, quelqu'un doit tout lire.</h2>
-        <p class="sc-body">Chaque demande prend plusieurs minutes, des dizaines de fois par jour, et dans la pile rien ne distingue une urgence d'une demande ordinaire.</p>
-      </div>
-      <ol class="gestures" data-sc-in data-sc-stagger="70">
-        <li>Ouvrir le mail</li>
-        <li>Comprendre la demande</li>
-        <li>Retrouver l'immeuble et le locataire</li>
-        <li>Choisir le bon gérant</li>
-        <li>Transférer, puis répondre au locataire</li>
-      </ol>
-    </div>
-    <div class="sc-wrap">
-      <div class="preuve preuve--a" data-sc-in><h3 class="preuve__t">Ce que les locataires écrivent quand leur demande se perd.</h3><p class="preuve__l">Dans les avis négatifs</p><div class="preuve__n"><div><strong>1 sur 5</strong><span>parle de délais ou d'attente</span></div><div><strong>1 sur 8</strong><span>dit ne recevoir aucune réponse</span></div><div><strong>1 sur 10</strong><span>parle de travaux ou de sinistres non traités</span></div></div><blockquote>« Ça fait 3 SEMAINES que j'ai la cuisine détruite après une fuite d'eau et ils ne répondent pas le téléphone ni les mails. »<cite>Avis Google public, régie non nommée</cite></blockquote><p class="preuve__s">492 avis Google négatifs, laissés sur 19 régies de Vaud et Genève parmi les moins bien notées. Analyse A2Z, juillet 2026.</p></div>
-    </div>
+    <div class="sc-wrap"><div class="tri__tete" data-sc-in><div><p class="chap__num">02 · Le tri</p><h2 class="sc-display sc-display--md">Avant que le bon gérant soit prévenu, quelqu'un doit tout lire.</h2></div><p class="sc-body">Chaque demande prend plusieurs minutes, des dizaines de fois par jour, et dans la pile rien ne distingue une urgence d'une demande ordinaire.</p></div><ol class="chaine" data-sc-in><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z" /><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" /></svg></span>Ouvrir le mail</li><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H3" /><path d="M10 12H3" /><path d="M10 19H3" /><circle cx="17" cy="15" r="3" /><path d="m21 19-1.9-1.9" /></svg></span>Comprendre la demande</li><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></span>Retrouver l'immeuble et le locataire</li><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21a8 8 0 0 1 13.292-6" /><circle cx="10" cy="8" r="5" /><path d="m16 19 2 2 4-4" /></svg></span>Choisir le bon gérant</li><li><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg></span>Transférer, puis répondre au locataire</li></ol></div>
+    <div class="attente avis"><img class="attente__img" loading="lazy" src="media/v3/attente-800.webp" srcset="media/v3/attente-800.webp 800w, media/v3/attente-1600.webp 1600w" sizes="100vw" width="2048" height="1152" alt=""><div class="attente__txt" data-sc-in><h3 class="avis__t">Et quand une demande se perd, les locataires l'écrivent.</h3><blockquote>« Ça fait 3 SEMAINES que j'ai la cuisine détruite après une fuite d'eau et ils ne répondent pas le téléphone ni les mails. »<cite>Avis Google public, régie non nommée. Photo d'illustration.</cite></blockquote></div></div>
+    <div class="sc-wrap avis" data-sc-in><div class="avis__n"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg><p><strong>1 sur 5</strong><span>parle de délais ou d'attente</span></p></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 2 20 20" /><path d="M4.93 4.929a10 10 0 0 0-1.938 11.412 2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 0 0 11.302-1.989" /><path d="M8.35 2.69A10 10 0 0 1 21.3 15.65" /></svg><p><strong>1 sur 8</strong><span>dit ne recevoir aucune réponse</span></p></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg><p><strong>1 sur 10</strong><span>parle de travaux ou de sinistres non traités</span></p></div></div><p class="avis__s">Part des 492 avis Google négatifs laissés sur 19 régies de Vaud et Genève parmi les moins bien notées. Analyse A2Z, juillet 2026.</p></div>
     <div class="sc-wrap">
       <div class="calc calc--a" id="calc" data-sc-in><div class="calc__e"><h3 class="calc__t">Combien d'heures le tri vous prend-il ?</h3><div class="calc__c"><label for="c-dem">Demandes de locataires par jour</label><output for="c-dem">40</output><input id="c-dem" type="range" min="5" max="200" step="5" value="40"><small>Mails de la boîte de demandes, un jour normal.</small></div><div class="calc__c"><label for="c-min">Minutes par demande</label><output for="c-min">3</output><input id="c-min" type="range" min="1" max="10" step="1" value="3"><small>Ouvrir, comprendre, retrouver le locataire, transférer, répondre.</small></div></div><div class="calc__r" aria-live="polite"><p class="calc__h"><strong data-c="mois">40 h</strong> par mois</p><p>Soit <b data-c="jour">2 h</b> par jour à lire et transférer des mails.</p><p>Si rien ne change, cela fera <b data-c="an">480 h</b> sur un an.</p></div><p class="calc__n">Calcul sur vos chiffres, avec 20 jours ouvrés par mois. C'est le temps passé au tri aujourd'hui, pas une économie promise : le diagnostic montre ce que l'IA peut reprendre sur vos mails.</p></div>
     </div>
@@ -699,16 +699,14 @@
           <li><h3>Le contrôle reste humain</h3><p>En cas de doute sur la catégorie ou l'urgence, la demande est signalée pour vérification. Un gérant peut la réattribuer en un clic.</p></li>
         </ul>
       </div>
-      <figure class="guard__media reply" aria-label="Exemple de réponse au locataire, données fictives">
-        <p class="reply__meta">Accusé de réception · 7h42</p>
-        <p class="reply__to">À : Sophie Rochat</p>
-        <div class="reply__txt">
-          <p>Bonjour Madame Rochat,</p>
-          <p>Nous avons bien reçu votre message au sujet de la fuite sous l'évier, Av. de Morges 12. Il est transmis en urgence à M. Dupuis, gérant technique.</p>
-          <p>En attendant, fermez si possible l'arrivée d'eau sous l'évier.</p>
-          <p>Votre régie</p>
+      <figure class="guard__media fen" aria-label="Exemple de réponse au locataire, données fictives">
+        <div class="fen__c">
+          <p class="fen__h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg><strong>Mail envoyé au locataire</strong><time>7h42</time></p>
+          <dl class="fen__d"><dt>De</dt><dd>demandes@regie-exemple.ch</dd><dt>À</dt><dd>Sophie Rochat</dd><dt>Objet</dt><dd><b>Re : L'eau coule sous l'évier</b></dd></dl>
+          <div class="fen__r"><p>Bonjour Madame Rochat,</p><p>Nous avons bien reçu votre message au sujet de la fuite sous l'évier, Av. de Morges 12. Il est transmis en urgence à M. Dupuis, gérant technique.</p><p>En attendant, fermez si possible l'arrivée d'eau sous l'évier.</p><p>Votre régie</p></div>
+          <p class="fen__b" aria-hidden="true"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 18v-2a4 4 0 0 0-4-4H4" /><path d="m9 17-5-5 5-5" /></svg>Répondre</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 17 5-5-5-5" /><path d="M4 18v-2a4 4 0 0 1 4-4h12" /></svg>Transférer</span></p>
         </div>
-        <figcaption>Le texte vient d'un modèle que vous avez validé. Exemple fictif.</figcaption>
+        <figcaption>La réponse vient d'un modèle que vous avez validé. Exemple fictif.</figcaption>
       </figure>
     </div>
   </section>
